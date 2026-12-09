@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AVR Ludo — Dark, Light & Colour Live Theme</title>
+  <title>AVR Ludo &amp; Snake Ladder Studio</title>
   <style>
     :root {
       --bg-base: #040711;
@@ -38,7 +38,6 @@
       --blue-glow: rgba(59, 130, 246, 0.58);
     }
 
-    /* Light Mode */
     body.ui-light {
       --bg-base: #e2e8f0;
       --bg-glow-1: rgba(56, 189, 248, 0.22);
@@ -53,27 +52,19 @@
       --toast-text: #1e293b;
     }
 
-    body.ui-light .timer-pill {
-      color: #0284c7;
-    }
-
+    body.ui-light .timer-pill { color: #0284c7; }
     body.ui-light .ctrl-btn.active {
       background: rgba(2, 132, 199, 0.14);
       border-color: #0284c7;
       color: #0369a1;
     }
-
     body.ui-light .settings-btn,
-    body.ui-light .close-btn {
-      color: #0f172a;
-    }
-
+    body.ui-light .close-btn { color: #0f172a; }
     body.ui-light .dice-station.red .st-label { color: #dc2626; }
     body.ui-light .dice-station.green .st-label { color: #16a34a; }
     body.ui-light .dice-station.yellow .st-label { color: #ca8a04; }
     body.ui-light .dice-station.blue .st-label { color: #2563eb; }
 
-    /* Colour Live Theme (Animated Live Aurora Gradient) */
     body.ui-live {
       background: linear-gradient(
         -45deg,
@@ -160,16 +151,16 @@
 
     .intro-card {
       width: 100%;
-      max-width: 430px;
+      max-width: 440px;
       background: var(--glass-bg);
       border: 1px solid var(--hairline);
       border-radius: 26px;
-      padding: 28px 22px;
+      padding: 26px 22px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 15px;
+      gap: 14px;
       box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
     }
 
@@ -184,28 +175,28 @@
       box-shadow: 0 12px 30px rgba(99, 102, 241, 0.45);
     }
 
-    .intro-card h1 { font-size: 1.65rem; font-weight: 900; }
-    .intro-card p { font-size: 0.84rem; color: var(--text-lo); line-height: 1.45; }
+    .intro-card h1 { font-size: 1.6rem; font-weight: 900; }
+    .intro-card p { font-size: 0.82rem; color: var(--text-lo); line-height: 1.45; }
 
     .intro-field { width: 100%; text-align: left; }
     .intro-field label {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--text-lo);
       text-transform: uppercase;
       letter-spacing: 0.7px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
-    .intro-field select { width: 100%; padding: 11px 13px; border-radius: 12px; font-size: 0.9rem; }
+    .intro-field select { width: 100%; padding: 10px 12px; border-radius: 12px; font-size: 0.88rem; }
 
     .start-btn {
       width: 100%;
-      padding: 14px;
+      padding: 13px;
       border: none;
       border-radius: 14px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 900;
       letter-spacing: 1px;
       text-transform: uppercase;
@@ -495,6 +486,7 @@
       transform: none;
     }
 
+    /* LUDO 15x15 BOARD */
     .board-15 {
       width: 100%;
       height: 100%;
@@ -508,6 +500,8 @@
       position: relative;
       transform: none;
     }
+
+    .board-15.hidden { display: none; }
 
     .grid-cell {
       border: 0.6px solid #cbd5e1;
@@ -617,6 +611,111 @@
       font-weight: 900;
       letter-spacing: 1.2px;
       z-index: 4;
+    }
+
+    /* MODERN 3D SNAKE & LADDER 10x10 BOARD */
+    .snl-board-wrap {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #0f172a;
+      position: relative;
+      background: #0f172a;
+      display: none;
+      animation: snlBoardEnter 0.35s ease;
+    }
+
+    .snl-board-wrap.active { display: block; }
+
+    @keyframes snlBoardEnter {
+      from { opacity: 0.5; transform: scale(0.985); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .snl-grid {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      grid-template-rows: repeat(10, 1fr);
+      position: relative;
+    }
+
+    .snl-cell {
+      border: 0.7px solid rgba(15, 23, 42, 0.22);
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 2px;
+      background: #f8fafc;
+    }
+
+    .snl-cell.t-a { background: linear-gradient(145deg, #f8fafc, #e2e8f0); }
+    .snl-cell.t-b { background: linear-gradient(145deg, #e0f2fe, #bae6fd); }
+    .snl-cell.t-c { background: linear-gradient(145deg, #fef9c3, #fef08a); }
+    .snl-cell.t-d { background: linear-gradient(145deg, #dcfce7, #bbf7d0); }
+
+    .snl-cell.goal-100 {
+      background: linear-gradient(135deg, #fde047, #f59e0b, #ef4444);
+    }
+
+    .snl-num {
+      font-size: clamp(8px, 1.45vw, 11px);
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .snl-cell.goal-100 .snl-num {
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+    }
+
+    .snl-svg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .snl-tokens-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .snl-token {
+      position: absolute;
+      width: 9%;
+      height: 9%;
+      transform: translate(-50%, -50%);
+      transition: left 0.14s ease, top 0.14s ease, transform 0.14s ease;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55));
+    }
+
+    .snl-token.hopping {
+      transform: translate(-50%, -62%) scale(1.18);
+      z-index: 8;
+    }
+
+    .snl-token.climbing {
+      transform: translate(-50%, -58%) scale(1.22);
+      filter: drop-shadow(0 0 8px #4ade80);
+      z-index: 8;
+    }
+
+    .snl-token.sliding {
+      transform: translate(-50%, -42%) scale(0.95);
+      filter: drop-shadow(0 0 8px #f87171);
+      z-index: 8;
     }
 
     .cell-tokens {
@@ -844,21 +943,21 @@
     <div class="intro-card">
       <div class="avr-logo-pill">AVR</div>
       <div>
-        <h1>AVR LUDO STUDIO</h1>
-        <p>AVR Tech Labs • Dark / Light / Colour Live Theme • All Modes</p>
+        <h1>AVR LUDO &amp; SNAKE STUDIO</h1>
+        <p>AVR Tech Labs • Ludo + 3D Snake &amp; Ladder • Dual Modes</p>
       </div>
 
       <div class="intro-field">
-        <label for="introMode">Select Game Mode</label>
-        <select id="introMode">
-          <option value="1v3" selected>1 v 3 (Red vs Yellow)</option>
-          <option value="1vbot">1 v Bot (You vs Bot)</option>
-          <option value="2players">2 Players (Red vs Green)</option>
-          <option value="3players">3 Players (Red • Green • Yellow)</option>
-          <option value="4players">4 Players (All 4 Colors)</option>
-          <option value="13frd">1 &amp; 3 Friends (Red + Yellow)</option>
-          <option value="24frd">2 &amp; 4 Friends (Green + Blue)</option>
+        <label for="introGameType">Select Game</label>
+        <select id="introGameType">
+          <option value="ludo" selected>🎲 Ludo Studio</option>
+          <option value="snl">🐍🪜 Snake &amp; Ladder 3D</option>
         </select>
+      </div>
+
+      <div class="intro-field">
+        <label for="introMode">Select Mode</label>
+        <select id="introMode"></select>
       </div>
 
       <button class="start-btn" id="startBtn">▶ Start Game</button>
@@ -871,22 +970,18 @@
       <div class="brand">
         <span class="avr-badge">AVR</span>
         <div>
-          <div class="brand-title">AVR LUDO</div>
+          <div class="brand-title" id="topGameTitle">AVR LUDO</div>
           <div class="brand-sub" id="modeSub">1 v 3 • Red vs Yellow</div>
         </div>
       </div>
 
       <div class="actions">
         <span class="timer-pill" id="timerPill">00:00</span>
-        <select id="modeSelect" title="Game Mode">
-          <option value="1v3" selected>1 v 3</option>
-          <option value="1vbot">1 v Bot</option>
-          <option value="2players">2 Players</option>
-          <option value="3players">3 Players</option>
-          <option value="4players">4 Players</option>
-          <option value="13frd">1 &amp; 3 Friends</option>
-          <option value="24frd">2 &amp; 4 Friends</option>
+        <select id="gameTypeSelect" title="Switch Game">
+          <option value="ludo" selected>Ludo</option>
+          <option value="snl">Snake &amp; Ladder</option>
         </select>
+        <select id="modeSelect" title="Game Mode"></select>
         <button class="ctrl-btn" id="undoBtn" title="Undo Move" disabled>↩️</button>
         <button class="ctrl-btn" id="introBtn" title="Intro Screen">🏠</button>
         <button class="ctrl-btn active" id="soundBtn" title="Toggle Sound">🔊</button>
@@ -933,6 +1028,11 @@
 
       <div class="board-outer">
         <div class="board-15" id="board15"></div>
+        <div class="snl-board-wrap" id="snlBoardWrap">
+          <div class="snl-grid" id="snlGrid"></div>
+          <svg class="snl-svg-layer" id="snlSvgLayer" viewBox="0 0 1000 1000"></svg>
+          <div class="snl-tokens-layer" id="snlTokensLayer"></div>
+        </div>
       </div>
     </div>
 
@@ -1026,14 +1126,49 @@
   <div class="modal-wrap" id="winModal">
     <div class="modal-box" style="text-align:center;">
       <div style="font-size:3rem;">🏆</div>
-      <span class="avr-badge" style="align-self:center;">AVR LUDO CHAMPION</span>
+      <span class="avr-badge" style="align-self:center;">AVR CHAMPION</span>
       <h2 id="winnerName">Winner!</h2>
-      <p style="color:var(--text-lo);font-size:0.86rem;">All 4 pawns reached the center goal.</p>
+      <p id="winDesc" style="color:var(--text-lo);font-size:0.86rem;">Match completed!</p>
       <button class="btn-primary" id="playAgainBtn">Play Again</button>
     </div>
   </div>
 
   <script>
+    const LUDO_MODES = [
+      { v: '1v3', t: '1 v 3 (Red vs Yellow)', short: '1 v 3' },
+      { v: '1vbot', t: '1 v Bot (You vs Bot)', short: '1 v Bot' },
+      { v: '2players', t: '2 Players (Red vs Green)', short: '2 Players' },
+      { v: '3players', t: '3 Players (Red • Green • Yellow)', short: '3 Players' },
+      { v: '4players', t: '4 Players (All 4 Colors)', short: '4 Players' },
+      { v: '13frd', t: '1 & 3 Friends (Red + Yellow)', short: '1 & 3 Friends' },
+      { v: '24frd', t: '2 & 4 Friends (Green + Blue)', short: '2 & 4 Friends' }
+    ];
+
+    const SNL_MODES = [
+      { v: 'snl_1vbot', t: '1 v Bot (You vs Bot)', short: '1 v Bot' },
+      { v: 'snl_2p', t: '2 Players (Red vs Green)', short: '2 Players' }
+    ];
+
+    // 3D Ladders (bottom -> top) & 3D Snakes (head -> tail) on 1..100 board
+    const LADDERS_3D = [
+      { from: 4,  to: 25, rail: '#f59e0b', rung: '#fef08a' },
+      { from: 13, to: 46, rail: '#38bdf8', rung: '#e0f2fe' },
+      { from: 33, to: 49, rail: '#22c55e', rung: '#dcfce7' },
+      { from: 50, to: 69, rail: '#eab308', rung: '#fef9c3' },
+      { from: 62, to: 81, rail: '#a855f7', rung: '#f3e8ff' },
+      { from: 74, to: 92, rail: '#06b6d4', rung: '#cffafe' }
+    ];
+
+    const SNAKES_3D = [
+      { head: 27, tail: 5,  body: '#ef4444', dark: '#7f1d1d', belly: '#fca5a5' },
+      { head: 40, tail: 3,  body: '#a855f7', dark: '#581c87', belly: '#e9d5ff' },
+      { head: 43, tail: 18, body: '#ec4899', dark: '#831843', belly: '#fbcfe8' },
+      { head: 54, tail: 31, body: '#f97316', dark: '#7c2d12', belly: '#fed7aa' },
+      { head: 66, tail: 45, body: '#10b981', dark: '#064e3b', belly: '#a7f3d0' },
+      { head: 89, tail: 53, body: '#e11d48', dark: '#881337', belly: '#fecdd3' },
+      { head: 99, tail: 41, body: '#6366f1', dark: '#312e81', belly: '#c7d2fe' }
+    ];
+
     const PLAYERS = ['red', 'green', 'yellow', 'blue'];
     const HEX_A = { red: '#ef4444', green: '#22c55e', yellow: '#eab308', blue: '#3b82f6' };
     const HEX_B = { red: '#991b1b', green: '#166534', yellow: '#854d0e', blue: '#1e40af' };
@@ -1087,7 +1222,6 @@
       yellow: [[7,13], [7,12], [7,11], [7,10], [7,9]],
       blue:   [[13,7], [12,7], [11,7], [10,7], [9,7]]
     };
-
     const ENTRY_ARROWS = { '7,0': '→', '0,7': '↓', '7,14': '←', '14,7': '↑' };
 
     function makeTokenMarkup(color, style) {
@@ -1127,15 +1261,23 @@
     let audioCtx = null;
 
     const introScreen = document.getElementById('introScreen');
+    const introGameType = document.getElementById('introGameType');
     const introMode = document.getElementById('introMode');
     const startBtn = document.getElementById('startBtn');
     const introBtn = document.getElementById('introBtn');
+    const topGameTitle = document.getElementById('topGameTitle');
     const modeSub = document.getElementById('modeSub');
     const timerPill = document.getElementById('timerPill');
 
     const board15 = document.getElementById('board15');
+    const snlBoardWrap = document.getElementById('snlBoardWrap');
+    const snlGrid = document.getElementById('snlGrid');
+    const snlSvgLayer = document.getElementById('snlSvgLayer');
+    const snlTokensLayer = document.getElementById('snlTokensLayer');
+
     const statusPill = document.getElementById('statusPill');
     const playerList = document.getElementById('playerList');
+    const gameTypeSelect = document.getElementById('gameTypeSelect');
     const modeSelect = document.getElementById('modeSelect');
     const uiModeSelect = document.getElementById('uiModeSelect');
     const boardTheme = document.getElementById('boardTheme');
@@ -1152,6 +1294,7 @@
     const restartBtn = document.getElementById('restartBtn');
     const winModal = document.getElementById('winModal');
     const winnerName = document.getElementById('winnerName');
+    const winDesc = document.getElementById('winDesc');
     const playAgainBtn = document.getElementById('playAgainBtn');
 
     function playSound(freq, dur = 0.08, type = 'sine', delayTime = 0) {
@@ -1176,6 +1319,8 @@
       tick: () => playSound(265, 0.05, 'triangle'),
       hop: (s) => playSound(360 + s * 28, 0.065, 'sine'),
       retreat: (s) => playSound(460 - Math.min(s, 10) * 20, 0.055, 'sawtooth'),
+      climb: (s) => playSound(420 + s * 45, 0.075, 'triangle'),
+      slide: (s) => playSound(520 - s * 32, 0.075, 'sawtooth'),
       six: () => {
         playSound(523, 0.08, 'triangle', 0);
         playSound(659, 0.09, 'triangle', 0.07);
@@ -1185,9 +1330,11 @@
       }
     };
 
+    let gameType = 'ludo'; // 'ludo' | 'snl'
     let activePlayers = ['red', 'yellow'];
     let botPlayers = new Set();
     let pawns = {};
+    let snlPos = { red: 1, green: 1 };
     let turnIdx = 0;
     let diceVal = null;
     let busy = false;
@@ -1196,6 +1343,7 @@
     let gameOver = false;
     let hoppingId = null;
     let retreatingId = null;
+    let snlAnimState = { player: null, cls: '' };
     let historyStack = [];
     let secElapsed = 0;
     let timerId = null;
@@ -1210,6 +1358,16 @@
 
     function fmtTime(s) {
       return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function populateModeDropdown(selectEl, type, preferredValue = null) {
+      const list = type === 'snl' ? SNL_MODES : LUDO_MODES;
+      selectEl.innerHTML = list.map(m => `<option value="${m.v}">${m.t}</option>`).join('');
+      if (preferredValue && list.some(m => m.v === preferredValue)) {
+        selectEl.value = preferredValue;
+      } else {
+        selectEl.value = list[0].v;
+      }
     }
 
     function applyAppearanceMode() {
@@ -1290,6 +1448,136 @@
       applyDiceStyleClass();
     }
 
+    // 1..100 Serpentine coordinate helper on 1000x1000 SVG/percentage board
+    function snlPoint(num) {
+      const clamped = Math.max(1, Math.min(100, num));
+      const idx = clamped - 1;
+      const rowFromBottom = Math.floor(idx / 10); // 0..9
+      const colInRow = idx % 10; // 0..9
+      const col = rowFromBottom % 2 === 0 ? colInRow : (9 - colInRow);
+      const row = 9 - rowFromBottom; // 0 (top) .. 9 (bottom)
+      return {
+        xPct: (col + 0.5) * 10,
+        yPct: (row + 0.5) * 10,
+        svgX: (col + 0.5) * 100,
+        svgY: (row + 0.5) * 100
+      };
+    }
+
+    function buildSnlBoard() {
+      snlGrid.innerHTML = '';
+      const palette = ['t-a', 't-b', 't-c', 't-d'];
+
+      for (let gridRow = 0; gridRow < 10; gridRow++) {
+        for (let gridCol = 0; gridCol < 10; gridCol++) {
+          const rowFromBottom = 9 - gridRow;
+          const colInRow = rowFromBottom % 2 === 0 ? gridCol : (9 - gridCol);
+          const num = rowFromBottom * 10 + colInRow + 1;
+
+          const cell = document.createElement('div');
+          cell.className = `snl-cell ${palette[(gridRow + gridCol) % palette.length]}${num === 100 ? ' goal-100' : ''}`;
+          const lbl = document.createElement('span');
+          lbl.className = 'snl-num';
+          lbl.textContent = num;
+          cell.appendChild(lbl);
+          snlGrid.appendChild(cell);
+        }
+      }
+
+      let svgParts = `
+        <defs>
+          <filter id="drop3d" x="-25%" y="-25%" width="150%" height="150%">
+            <feDropShadow dx="4" dy="7" stdDeviation="4" flood-color="#000000" flood-opacity="0.45" />
+          </filter>
+        </defs>
+      `;
+
+      // Render 3D Ladders
+      LADDERS_3D.forEach((lad, i) => {
+        const a = snlPoint(lad.from);
+        const b = snlPoint(lad.to);
+        const dx = b.svgX - a.svgX;
+        const dy = b.svgY - a.svgY;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = (-dy / len) * 16;
+        const ny = (dx / len) * 16;
+
+        svgParts += `<g filter="url(#drop3d)" id="lad-3d-${i}">`;
+        svgParts += `
+          <line x1="${a.svgX - nx}" y1="${a.svgY - ny}" x2="${b.svgX - nx}" y2="${b.svgY - ny}"
+                stroke="${lad.rail}" stroke-width="8" stroke-linecap="round" />
+          <line x1="${a.svgX + nx}" y1="${a.svgY + ny}" x2="${b.svgX + nx}" y2="${b.svgY + ny}"
+                stroke="${lad.rail}" stroke-width="8" stroke-linecap="round" />
+          <line x1="${a.svgX - nx}" y1="${a.svgY - ny}" x2="${b.svgX - nx}" y2="${b.svgY - ny}"
+                stroke="${lad.rung}" stroke-width="2.5" stroke-linecap="round" opacity="0.8" />
+        `;
+
+        const rungCount = Math.max(3, Math.floor(len / 28));
+        for (let r = 1; r < rungCount; r++) {
+          const t = r / rungCount;
+          const cx = a.svgX + dx * t;
+          const cy = a.svgY + dy * t;
+          svgParts += `
+            <line x1="${cx - nx}" y1="${cy - ny}" x2="${cx + nx}" y2="${cy + ny}"
+                  stroke="#0f172a" stroke-width="7" stroke-linecap="round" opacity="0.35" />
+            <line x1="${cx - nx}" y1="${cy - ny}" x2="${cx + nx}" y2="${cy + ny}"
+                  stroke="${lad.rung}" stroke-width="4.5" stroke-linecap="round" />
+          `;
+        }
+        svgParts += `</g>`;
+      });
+
+      // Render 3D Snakes with curved bodies, shading & heads
+      SNAKES_3D.forEach((snk, i) => {
+        const h = snlPoint(snk.head);
+        const t = snlPoint(snk.tail);
+        const midX = (h.svgX + t.svgX) * 0.5 + (i % 2 === 0 ? 55 : -55);
+        const midY = (h.svgY + t.svgY) * 0.5;
+        const dPath = `M ${h.svgX} ${h.svgY} Q ${midX} ${midY} ${t.svgX} ${t.svgY}`;
+
+        svgParts += `<g filter="url(#drop3d)" id="snk-3d-${i}">`;
+        svgParts += `<path d="${dPath}" fill="none" stroke="${snk.dark}" stroke-width="18" stroke-linecap="round" />`;
+        svgParts += `<path d="${dPath}" fill="none" stroke="${snk.body}" stroke-width="13" stroke-linecap="round" />`;
+        svgParts += `<path d="${dPath}" fill="none" stroke="${snk.belly}" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="10 8" opacity="0.7" />`;
+
+        // 3D Snake Head
+        svgParts += `
+          <g transform="translate(${h.svgX}, ${h.svgY})">
+            <ellipse cx="0" cy="0" rx="15" ry="12" fill="${snk.body}" stroke="#ffffff" stroke-width="2.2" />
+            <circle cx="-5" cy="-4" r="3.4" fill="#ffffff" />
+            <circle cx="5" cy="-4" r="3.4" fill="#ffffff" />
+            <circle cx="-5" cy="-4" r="1.6" fill="#090d18" />
+            <circle cx="5" cy="-4" r="1.6" fill="#090d18" />
+            <path d="M 0 11 L 0 19 M 0 19 L -3 23 M 0 19 L 3 23" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" fill="none" />
+          </g>
+        `;
+        svgParts += `</g>`;
+      });
+
+      snlSvgLayer.innerHTML = svgParts;
+    }
+
+    function renderSnlTokens() {
+      snlTokensLayer.innerHTML = '';
+      activePlayers.forEach((player, idx) => {
+        const pt = snlPoint(snlPos[player] || 1);
+        const offsetX = idx === 0 ? -1.4 : 1.4;
+        const offsetY = idx === 0 ? -1.0 : 1.0;
+
+        const el = document.createElement('div');
+        el.className = 'snl-token';
+        el.style.left = `${pt.xPct + offsetX}%`;
+        el.style.top = `${pt.yPct + offsetY}%`;
+        el.innerHTML = makeTokenMarkup(player, tokenStyle.value);
+
+        if (snlAnimState.player === player && snlAnimState.cls) {
+          el.classList.add(snlAnimState.cls);
+        }
+
+        snlTokensLayer.appendChild(el);
+      });
+    }
+
     function currentPlayer() { return activePlayers[turnIdx]; }
     function labelOf(p) { return playerLabels[p] || p.toUpperCase(); }
     function sameTeam(a, b) { return Boolean(friendTeams[a] && friendTeams[a] === friendTeams[b]); }
@@ -1308,37 +1596,52 @@
         tb.classList.remove('show');
       });
 
-      if (m === '1v3') {
-        activePlayers = ['red', 'yellow'];
-        playerLabels = { red: 'Player 1', green: 'Player 2', yellow: 'Player 3', blue: 'Player 4' };
-        modeSub.textContent = '1 v 3 • Red vs Yellow';
-      } else if (m === '1vbot') {
-        activePlayers = ['red', 'green'];
-        botPlayers = new Set(['green']);
-        playerLabels = { red: 'You', green: 'Bot', yellow: 'Player 3', blue: 'Player 4' };
-        modeSub.textContent = '1 v Bot • You vs Bot';
-      } else if (m === '2players') {
-        activePlayers = ['red', 'green'];
-        playerLabels = { red: 'Player 1', green: 'Player 2', yellow: 'Player 3', blue: 'Player 4' };
-        modeSub.textContent = '2 Players • Red vs Green';
-      } else if (m === '3players') {
-        activePlayers = ['red', 'green', 'yellow'];
-        playerLabels = { red: 'Player 1', green: 'Player 2', yellow: 'Player 3', blue: 'Player 4' };
-        modeSub.textContent = '3 Players • Red, Green & Yellow';
-      } else if (m === '4players') {
-        activePlayers = ['red', 'green', 'yellow', 'blue'];
-        playerLabels = { red: 'Player 1', green: 'Player 2', yellow: 'Player 3', blue: 'Player 4' };
-        modeSub.textContent = '4 Players • All 4 Colors';
-      } else if (m === '13frd') {
-        activePlayers = ['red', 'green', 'yellow', 'blue'];
-        friendTeams = { red: 'FRD 1', yellow: 'FRD 3', green: 'OPP 2', blue: 'OPP 4' };
-        playerLabels = { red: 'Player 1', green: 'Player 2', yellow: 'Player 3', blue: 'Player 4' };
-        modeSub.textContent = '1 & 3 Friends • Red + Yellow';
-      } else if (m === '24frd') {
-        activePlayers = ['red', 'green', 'yellow', 'blue'];
-        friendTeams = { green: 'FRD 2', blue: 'FRD 4', red: 'OPP 1', yellow: 'OPP 3' };
-        playerLabels = { red: 'Player 1', green: 'Player 2', yellow: 'Player 3', blue: 'Player 4' };
-        modeSub.textContent = '2 & 4 Friends • Green + Blue';
+      if (gameType === 'snl') {
+        topGameTitle.textContent = 'AVR SNAKE & LADDER';
+        if (m === 'snl_1vbot') {
+          activePlayers = ['red', 'green'];
+          botPlayers = new Set(['green']);
+          playerLabels = { red: 'You', green: 'Bot', yellow: 'Player 3', blue: 'Player 4' };
+          modeSub.textContent = 'Snake & Ladder • 1 v Bot';
+        } else {
+          activePlayers = ['red', 'green'];
+          playerLabels = { red: 'Player 1', green: 'Player 2', yellow: 'Player 3', blue: 'Player 4' };
+          modeSub.textContent = 'Snake & Ladder • 2 Players';
+        }
+      } else {
+        topGameTitle.textContent = 'AVR LUDO';
+        if (m === '1v3') {
+          activePlayers = ['red', 'yellow'];
+          playerLabels = { red: 'Player 1', green: 'Player 2', yellow: 'Player 3', blue: 'Player 4' };
+          modeSub.textContent = 'Ludo • 1 v 3 (Red vs Yellow)';
+        } else if (m === '1vbot') {
+          activePlayers = ['red', 'green'];
+          botPlayers = new Set(['green']);
+          playerLabels = { red: 'You', green: 'Bot', yellow: 'Player 3', blue: 'Player 4' };
+          modeSub.textContent = 'Ludo • 1 v Bot (You vs Bot)';
+        } else if (m === '2players') {
+          activePlayers = ['red', 'green'];
+          playerLabels = { red: 'Player 1', green: 'Player 2', yellow: 'Player 3', blue: 'Player 4' };
+          modeSub.textContent = 'Ludo • 2 Players (Red vs Green)';
+        } else if (m === '3players') {
+          activePlayers = ['red', 'green', 'yellow'];
+          playerLabels = { red: 'Player 1', green: 'Player 2', yellow: 'Player 3', blue: 'Player 4' };
+          modeSub.textContent = 'Ludo • 3 Players';
+        } else if (m === '4players') {
+          activePlayers = ['red', 'green', 'yellow', 'blue'];
+          playerLabels = { red: 'Player 1', green: 'Player 2', yellow: 'Player 3', blue: 'Player 4' };
+          modeSub.textContent = 'Ludo • 4 Players';
+        } else if (m === '13frd') {
+          activePlayers = ['red', 'green', 'yellow', 'blue'];
+          friendTeams = { red: 'FRD 1', yellow: 'FRD 3', green: 'OPP 2', blue: 'OPP 4' };
+          playerLabels = { red: 'Player 1', green: 'Player 2', yellow: 'Player 3', blue: 'Player 4' };
+          modeSub.textContent = 'Ludo • 1 & 3 Friends';
+        } else if (m === '24frd') {
+          activePlayers = ['red', 'green', 'yellow', 'blue'];
+          friendTeams = { green: 'FRD 2', blue: 'FRD 4', red: 'OPP 1', yellow: 'OPP 3' };
+          playerLabels = { red: 'Player 1', green: 'Player 2', yellow: 'Player 3', blue: 'Player 4' };
+          modeSub.textContent = 'Ludo • 2 & 4 Friends';
+        }
       }
 
       PLAYERS.forEach(p => {
@@ -1351,6 +1654,12 @@
       });
     }
 
+    function switchBoardView() {
+      const isSnl = gameType === 'snl';
+      board15.classList.toggle('hidden', isSnl);
+      snlBoardWrap.classList.toggle('active', isSnl);
+    }
+
     function startMatch() {
       winModal.classList.remove('open');
       settingsModal.classList.remove('open');
@@ -1358,6 +1667,7 @@
       applyThemeClass();
       applyDiceStyleClass();
       applyMode();
+      switchBoardView();
 
       pawns = {
         red: [-1, -1, -1, -1],
@@ -1365,6 +1675,7 @@
         yellow: [-1, -1, -1, -1],
         blue: [-1, -1, -1, -1]
       };
+      snlPos = { red: 1, green: 1, yellow: 1, blue: 1 };
       turnIdx = 0;
       diceVal = null;
       busy = false;
@@ -1373,6 +1684,7 @@
       gameOver = false;
       hoppingId = null;
       retreatingId = null;
+      snlAnimState = { player: null, cls: '' };
       historyStack = [];
       undoBtn.disabled = true;
       runClock();
@@ -1495,6 +1807,7 @@
     }
 
     const cellLookup = buildLogicalBoard();
+    buildSnlBoard();
 
     function syncStations() {
       const act = currentPlayer();
@@ -1512,6 +1825,11 @@
     }
 
     function renderPawns() {
+      if (gameType === 'snl') {
+        renderSnlTokens();
+        return;
+      }
+
       const fragMap = {};
       PLAYERS.forEach(p => {
         for (let i = 0; i < 4; i++) {
@@ -1597,7 +1915,9 @@
       const act = currentPlayer();
       playerList.innerHTML = PLAYERS.map(p => {
         const inPlay = activePlayers.includes(p);
-        const home = pawns[p].filter(s => s === 56).length;
+        const progText = gameType === 'snl'
+          ? `Tile ${snlPos[p] || 1}/100`
+          : `${pawns[p].filter(s => s === 56).length}/4`;
         const isNow = inPlay && p === act && !gameOver;
         const tTag = friendTeams[p] ? ` [${friendTeams[p]}]` : '';
         return `
@@ -1606,7 +1926,7 @@
               <span class="p-dot ${p}"></span>
               <input class="name-in" data-p="${p}" value="${labelOf(p)}${tTag}" maxlength="20" ${!inPlay ? 'disabled' : ''} />
             </div>
-            <span>${inPlay ? `${home}/4` : 'Standby'}</span>
+            <span>${inPlay ? progText : 'Standby'}</span>
           </div>
         `;
       }).join('');
@@ -1640,6 +1960,113 @@
       checkBotTurn();
     }
 
+    async function executeSnlMove(player, roll) {
+      const prevPlayer = currentPlayer();
+      const prevBadge = document.getElementById(`last-${prevPlayer}`).textContent;
+
+      historyStack.push({
+        gameType: 'snl',
+        snlPos: { ...snlPos },
+        turnIdx,
+        sixCount,
+        diceVal,
+        prevPlayer,
+        prevBadge
+      });
+      undoBtn.disabled = false;
+
+      busy = true;
+      syncStations();
+
+      const startTile = snlPos[player];
+      const ms = hopMs();
+
+      // Bounce back if roll exceeds 100
+      if (startTile + roll > 100) {
+        const over = (startTile + roll) - 100;
+        for (let s = startTile + 1; s <= 100; s++) {
+          snlPos[player] = s;
+          snlAnimState = { player, cls: 'hopping' };
+          sfx.hop(s - startTile);
+          renderSnlTokens();
+          await delay(ms);
+        }
+        for (let b = 1; b <= over; b++) {
+          snlPos[player] = 100 - b;
+          snlAnimState = { player, cls: 'retreating' };
+          sfx.retreat(b);
+          renderSnlTokens();
+          await delay(ms);
+        }
+      } else {
+        for (let s = startTile + 1; s <= startTile + roll; s++) {
+          snlPos[player] = s;
+          snlAnimState = { player, cls: 'hopping' };
+          sfx.hop(s - startTile);
+          renderSnlTokens();
+          await delay(ms);
+        }
+      }
+
+      snlAnimState = { player: null, cls: '' };
+      renderSnlTokens();
+
+      let cur = snlPos[player];
+      const ladder = LADDERS_3D.find(l => l.from === cur);
+      const snake = SNAKES_3D.find(sn => sn.head === cur);
+
+      if (ladder) {
+        setStatus(`🪜 <strong>${labelOf(player)}</strong> climbed 3D ladder ${ladder.from} → ${ladder.to}!`);
+        snlAnimState = { player, cls: 'climbing' };
+        sfx.climb(1);
+        renderSnlTokens();
+        await delay(220);
+        snlPos[player] = ladder.to;
+        sfx.climb(3);
+        renderSnlTokens();
+        await delay(260);
+        snlAnimState = { player: null, cls: '' };
+        cur = ladder.to;
+      } else if (snake) {
+        setStatus(`🐍 <strong>${labelOf(player)}</strong> slid down 3D snake ${snake.head} → ${snake.tail}!`);
+        snlAnimState = { player, cls: 'sliding' };
+        sfx.slide(1);
+        renderSnlTokens();
+        await delay(220);
+        snlPos[player] = snake.tail;
+        sfx.slide(3);
+        renderSnlTokens();
+        await delay(260);
+        snlAnimState = { player: null, cls: '' };
+        cur = snake.tail;
+      }
+
+      renderAll();
+
+      if (cur === 100) {
+        gameOver = true;
+        busy = false;
+        clearInterval(timerId);
+        sfx.win();
+        setStatus(`🏆 <strong>${labelOf(player)}</strong> reached 100 and wins!`);
+        winnerName.textContent = `${labelOf(player)} Wins!`;
+        winDesc.textContent = 'Reached tile 100 in AVR Snake & Ladder!';
+        winModal.classList.add('open');
+        return;
+      }
+
+      busy = false;
+      diceVal = null;
+
+      if (roll === 6) {
+        setStatus(`🎲 Rolled 6! Roll again for <strong>${labelOf(player)}</strong>!`);
+        syncStations();
+        checkBotTurn();
+      } else {
+        advanceTurn();
+      }
+    }
+
     async function rollFor(player) {
       if (busy || picking || gameOver) return;
       busy = true;
@@ -1670,6 +2097,11 @@
         }
       } else {
         sixCount = 0;
+      }
+
+      if (gameType === 'snl') {
+        await executeSnlMove(player, diceVal);
+        return;
       }
 
       const moves = validPawnIndices(player, diceVal);
@@ -1734,6 +2166,7 @@
       const prevBadge = document.getElementById(`last-${prevPlayer}`).textContent;
 
       historyStack.push({
+        gameType: 'ludo',
         pawns: JSON.parse(JSON.stringify(pawns)),
         turnIdx,
         sixCount,
@@ -1786,6 +2219,7 @@
           renderAll();
           setStatus(`🏆 <strong>${labelOf(player)}</strong> wins!`);
           winnerName.textContent = `${labelOf(player)} Wins!`;
+          winDesc.textContent = 'All 4 pawns reached the center goal.';
           winModal.classList.add('open');
           return;
         }
@@ -1843,7 +2277,11 @@
     undoBtn.addEventListener('click', () => {
       if (busy || gameOver || historyStack.length === 0) return;
       const snap = historyStack.pop();
-      pawns = snap.pawns;
+      if (snap.gameType === 'snl' && snap.snlPos) {
+        snlPos = { ...snap.snlPos };
+      } else if (snap.pawns) {
+        pawns = snap.pawns;
+      }
       turnIdx = snap.turnIdx;
       sixCount = snap.sixCount;
       diceVal = snap.diceVal;
@@ -1851,14 +2289,28 @@
         document.getElementById(`last-${snap.prevPlayer}`).textContent = snap.prevBadge || '—';
         if (diceVal !== null) orientCubeToValue(snap.prevPlayer, diceVal);
       }
-      picking = diceVal !== null && !botPlayers.has(currentPlayer());
+      picking = gameType === 'ludo' && diceVal !== null && !botPlayers.has(currentPlayer());
       undoBtn.disabled = historyStack.length === 0;
       setStatus(`↩️ Undid last move for <strong>${labelOf(currentPlayer())}</strong>.`);
       renderAll();
     });
 
+    introGameType.addEventListener('change', () => {
+      populateModeDropdown(introMode, introGameType.value);
+    });
+
+    gameTypeSelect.addEventListener('change', () => {
+      gameType = gameTypeSelect.value;
+      introGameType.value = gameType;
+      populateModeDropdown(modeSelect, gameType);
+      populateModeDropdown(introMode, gameType, modeSelect.value);
+      startMatch();
+    });
+
     startBtn.addEventListener('click', () => {
-      modeSelect.value = introMode.value;
+      gameType = introGameType.value;
+      gameTypeSelect.value = gameType;
+      populateModeDropdown(modeSelect, gameType, introMode.value);
       introScreen.classList.add('hidden');
       startMatch();
     });
@@ -1868,7 +2320,8 @@
       busy = false;
       picking = false;
       clearInterval(timerId);
-      introMode.value = modeSelect.value;
+      introGameType.value = gameType;
+      populateModeDropdown(introMode, gameType, modeSelect.value);
       introScreen.classList.remove('hidden');
     });
 
@@ -1899,6 +2352,8 @@
     restartBtn.addEventListener('click', startMatch);
     playAgainBtn.addEventListener('click', startMatch);
 
+    populateModeDropdown(introMode, 'ludo');
+    populateModeDropdown(modeSelect, 'ludo');
     initDiceStations();
   </script>
 </body>
