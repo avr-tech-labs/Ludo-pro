@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AVR Ludo &amp; Snake Ladder Studio</title>
+  <title>AVR Ludo &amp; Real 3D Snake Ladder Studio</title>
   <style>
     :root {
       --bg-base: #040711;
@@ -175,7 +175,7 @@
       box-shadow: 0 12px 30px rgba(99, 102, 241, 0.45);
     }
 
-    .intro-card h1 { font-size: 1.6rem; font-weight: 900; }
+    .intro-card h1 { font-size: 1.58rem; font-weight: 900; }
     .intro-card p { font-size: 0.82rem; color: var(--text-lo); line-height: 1.45; }
 
     .intro-field { width: 100%; text-align: left; }
@@ -351,6 +351,26 @@
     }
 
     .team-badge.show { display: inline-block; }
+
+    /* Start Dock Coin Indicator inside Station for SnL before rolling 1 */
+    .dock-chip {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fde047;
+      font-size: 0.56rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: none;
+      z-index: 6;
+    }
+
+    .dock-chip.show { display: inline-block; }
 
     .cube-scene {
       --cube-size: 46px;
@@ -613,7 +633,7 @@
       z-index: 4;
     }
 
-    /* MODERN 3D SNAKE & LADDER 10x10 BOARD */
+    /* MODERN REALISTIC 3D SNAKE & LADDER 10x10 BOARD */
     .snl-board-wrap {
       width: 100%;
       height: 100%;
@@ -623,15 +643,9 @@
       position: relative;
       background: #0f172a;
       display: none;
-      animation: snlBoardEnter 0.35s ease;
     }
 
     .snl-board-wrap.active { display: block; }
-
-    @keyframes snlBoardEnter {
-      from { opacity: 0.5; transform: scale(0.985); }
-      to { opacity: 1; transform: scale(1); }
-    }
 
     .snl-grid {
       width: 100%;
@@ -643,22 +657,45 @@
     }
 
     .snl-cell {
-      border: 0.7px solid rgba(15, 23, 42, 0.22);
+      border: 0.7px solid rgba(15, 23, 42, 0.24);
       position: relative;
       display: flex;
       align-items: flex-start;
       justify-content: flex-start;
-      padding: 2px;
-      background: #f8fafc;
+      padding: 2px 3px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
     }
 
-    .snl-cell.t-a { background: linear-gradient(145deg, #f8fafc, #e2e8f0); }
-    .snl-cell.t-b { background: linear-gradient(145deg, #e0f2fe, #bae6fd); }
-    .snl-cell.t-c { background: linear-gradient(145deg, #fef9c3, #fef08a); }
-    .snl-cell.t-d { background: linear-gradient(145deg, #dcfce7, #bbf7d0); }
+    .snl-cell.t-1 { background: linear-gradient(155deg, #fffbeb 0%, #fef3c7 100%); }
+    .snl-cell.t-2 { background: linear-gradient(155deg, #ecfdf5 0%, #d1fae5 100%); }
+    .snl-cell.t-3 { background: linear-gradient(155deg, #eff6ff 0%, #dbeafe 100%); }
+    .snl-cell.t-4 { background: linear-gradient(155deg, #fdf2f8 0%, #fce7f3 100%); }
+
+    .snl-cell.start-1 {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+    }
+
+    .snl-cell.start-1 .snl-num {
+      color: #ffffff;
+    }
 
     .snl-cell.goal-100 {
-      background: linear-gradient(135deg, #fde047, #f59e0b, #ef4444);
+      background: linear-gradient(135deg, #fde047, #f59e0b 55%, #dc2626);
+    }
+
+    .snl-cell.goal-100 .snl-num {
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+    }
+
+    .snl-cell.snl-safe::after {
+      content: "★";
+      position: absolute;
+      right: 3px;
+      bottom: 1px;
+      font-size: clamp(9px, 1.6vw, 12px);
+      color: rgba(15, 23, 42, 0.42);
+      pointer-events: none;
     }
 
     .snl-num {
@@ -668,11 +705,6 @@
       line-height: 1;
       z-index: 2;
       pointer-events: none;
-    }
-
-    .snl-cell.goal-100 .snl-num {
-      color: #ffffff;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
     }
 
     .snl-svg-layer {
@@ -685,6 +717,38 @@
       overflow: visible;
     }
 
+    /* Animated 3D Snake Breathing & Tongue Flicker */
+    .real-snake-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: snakeBreathe 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes snakeBreathe {
+      0%   { transform: scale(1) rotate(0deg); }
+      100% { transform: scale(1.018) rotate(0.6deg); }
+    }
+
+    .snake-tongue {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: tongueFlick 1.4s ease-in-out infinite;
+    }
+
+    @keyframes tongueFlick {
+      0%, 70%, 100% { transform: scaleY(0.35); opacity: 0.7; }
+      82%, 92%      { transform: scaleY(1.25); opacity: 1; }
+    }
+
+    .real-ladder-group {
+      animation: ladderSheen 3.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes ladderSheen {
+      0%   { filter: brightness(1); }
+      100% { filter: brightness(1.08); }
+    }
+
     .snl-tokens-layer {
       position: absolute;
       inset: 0;
@@ -694,8 +758,8 @@
 
     .snl-token {
       position: absolute;
-      width: 9%;
-      height: 9%;
+      width: 9.2%;
+      height: 9.2%;
       transform: translate(-50%, -50%);
       transition: left 0.14s ease, top 0.14s ease, transform 0.14s ease;
       filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55));
@@ -707,7 +771,7 @@
     }
 
     .snl-token.climbing {
-      transform: translate(-50%, -58%) scale(1.22);
+      transform: translate(-50%, -58%) scale(1.24);
       filter: drop-shadow(0 0 8px #4ade80);
       z-index: 8;
     }
@@ -944,14 +1008,14 @@
       <div class="avr-logo-pill">AVR</div>
       <div>
         <h1>AVR LUDO &amp; SNAKE STUDIO</h1>
-        <p>AVR Tech Labs • Ludo + 3D Snake &amp; Ladder • Dual Modes</p>
+        <p>AVR Tech Labs • Real 3D Snakes &amp; Ladders • Roll 1 to Enter • All Modes</p>
       </div>
 
       <div class="intro-field">
         <label for="introGameType">Select Game</label>
         <select id="introGameType">
           <option value="ludo" selected>🎲 Ludo Studio</option>
-          <option value="snl">🐍🪜 Snake &amp; Ladder 3D</option>
+          <option value="snl">🐍🪜 Real 3D Snake &amp; Ladder</option>
         </select>
       </div>
 
@@ -997,6 +1061,7 @@
           <div class="cube-3d" id="cube-red"></div>
         </div>
         <span class="st-label" id="label-red">Player 1</span>
+        <span class="dock-chip" id="dock-red">Need 1</span>
       </div>
 
       <div class="dice-station green st-tr" id="station-green">
@@ -1006,6 +1071,7 @@
           <div class="cube-3d" id="cube-green"></div>
         </div>
         <span class="st-label" id="label-green">Player 2</span>
+        <span class="dock-chip" id="dock-green">Need 1</span>
       </div>
 
       <div class="dice-station yellow st-br" id="station-yellow">
@@ -1015,6 +1081,7 @@
           <div class="cube-3d" id="cube-yellow"></div>
         </div>
         <span class="st-label" id="label-yellow">Player 3</span>
+        <span class="dock-chip" id="dock-yellow">Need 1</span>
       </div>
 
       <div class="dice-station blue st-bl" id="station-blue">
@@ -1024,6 +1091,7 @@
           <div class="cube-3d" id="cube-blue"></div>
         </div>
         <span class="st-label" id="label-blue">Player 4</span>
+        <span class="dock-chip" id="dock-blue">Need 1</span>
       </div>
 
       <div class="board-outer">
@@ -1135,38 +1203,44 @@
 
   <script>
     const LUDO_MODES = [
-      { v: '1v3', t: '1 v 3 (Red vs Yellow)', short: '1 v 3' },
-      { v: '1vbot', t: '1 v Bot (You vs Bot)', short: '1 v Bot' },
-      { v: '2players', t: '2 Players (Red vs Green)', short: '2 Players' },
-      { v: '3players', t: '3 Players (Red • Green • Yellow)', short: '3 Players' },
-      { v: '4players', t: '4 Players (All 4 Colors)', short: '4 Players' },
-      { v: '13frd', t: '1 & 3 Friends (Red + Yellow)', short: '1 & 3 Friends' },
-      { v: '24frd', t: '2 & 4 Friends (Green + Blue)', short: '2 & 4 Friends' }
+      { v: '1v3', t: '1 v 3 (Red vs Yellow)' },
+      { v: '1vbot', t: '1 v Bot (You vs Bot)' },
+      { v: '2players', t: '2 Players (Red vs Green)' },
+      { v: '3players', t: '3 Players (Red • Green • Yellow)' },
+      { v: '4players', t: '4 Players (All 4 Colors)' },
+      { v: '13frd', t: '1 & 3 Friends (Red + Yellow)' },
+      { v: '24frd', t: '2 & 4 Friends (Green + Blue)' }
     ];
 
     const SNL_MODES = [
-      { v: 'snl_1vbot', t: '1 v Bot (You vs Bot)', short: '1 v Bot' },
-      { v: 'snl_2p', t: '2 Players (Red vs Green)', short: '2 Players' }
+      { v: 'snl_1vbot', t: '1 v Bot (You vs Bot)' },
+      { v: 'snl_2p', t: '2 Players (Red vs Green)' },
+      { v: 'snl_3p', t: '3 Players (Red • Green • Yellow)' },
+      { v: 'snl_4p', t: '4 Players (All 4 Colors)' }
     ];
 
-    // 3D Ladders (bottom -> top) & 3D Snakes (head -> tail) on 1..100 board
+    // Safe star tiles on 1..100 Snake & Ladder board
+    const SNL_SAFE_TILES = new Set([1, 9, 22, 36, 51, 63, 78, 90]);
+
+    // Real 3D Wooden / Bamboo Ladders (bottom -> top)
     const LADDERS_3D = [
-      { from: 4,  to: 25, rail: '#f59e0b', rung: '#fef08a' },
-      { from: 13, to: 46, rail: '#38bdf8', rung: '#e0f2fe' },
-      { from: 33, to: 49, rail: '#22c55e', rung: '#dcfce7' },
-      { from: 50, to: 69, rail: '#eab308', rung: '#fef9c3' },
-      { from: 62, to: 81, rail: '#a855f7', rung: '#f3e8ff' },
-      { from: 74, to: 92, rail: '#06b6d4', rung: '#cffafe' }
+      { from: 4,  to: 25, woodA: '#f59e0b', woodB: '#92400e', highlight: '#fef3c7' },
+      { from: 13, to: 46, woodA: '#d97706', woodB: '#78350f', highlight: '#fde68a' },
+      { from: 33, to: 49, woodA: '#84cc16', woodB: '#3f6212', highlight: '#ecfccb' },
+      { from: 50, to: 69, woodA: '#eab308', woodB: '#854d0e', highlight: '#fef9c3' },
+      { from: 62, to: 81, woodA: '#ea580c', woodB: '#7c2d12', highlight: '#ffedd5' },
+      { from: 74, to: 92, woodA: '#10b981', woodB: '#065f46', highlight: '#d1fae5' }
     ];
 
+    // Real 3D Curved Snakes with Scales, Shading, Eyes & Animated Forked Tongue (head -> tail)
     const SNAKES_3D = [
-      { head: 27, tail: 5,  body: '#ef4444', dark: '#7f1d1d', belly: '#fca5a5' },
-      { head: 40, tail: 3,  body: '#a855f7', dark: '#581c87', belly: '#e9d5ff' },
-      { head: 43, tail: 18, body: '#ec4899', dark: '#831843', belly: '#fbcfe8' },
-      { head: 54, tail: 31, body: '#f97316', dark: '#7c2d12', belly: '#fed7aa' },
-      { head: 66, tail: 45, body: '#10b981', dark: '#064e3b', belly: '#a7f3d0' },
-      { head: 89, tail: 53, body: '#e11d48', dark: '#881337', belly: '#fecdd3' },
-      { head: 99, tail: 41, body: '#6366f1', dark: '#312e81', belly: '#c7d2fe' }
+      { head: 27, tail: 5,  skinA: '#dc2626', skinB: '#7f1d1d', belly: '#fca5a5', spot: '#fef08a', bend: 68 },
+      { head: 40, tail: 3,  skinA: '#16a34a', skinB: '#14532d', belly: '#86efac', spot: '#fde047', bend: -65 },
+      { head: 43, tail: 18, skinA: '#9333ea', skinB: '#581c87', belly: '#d8b4fe', spot: '#f9a8d4', bend: 62 },
+      { head: 54, tail: 31, skinA: '#ea580c', skinB: '#7c2d12', belly: '#fdba74', spot: '#fef08a', bend: -58 },
+      { head: 66, tail: 45, skinA: '#0284c7', skinB: '#0c4a6e', belly: '#7dd3fc', spot: '#e0f2fe', bend: 56 },
+      { head: 89, tail: 53, skinA: '#e11d48', skinB: '#881337', belly: '#fda4af', spot: '#fde047', bend: -66 },
+      { head: 99, tail: 41, skinA: '#4f46e5', skinB: '#312e81', belly: '#a5b4fc', spot: '#fef08a', bend: 72 }
     ];
 
     const PLAYERS = ['red', 'green', 'yellow', 'blue'];
@@ -1321,6 +1395,10 @@
       retreat: (s) => playSound(460 - Math.min(s, 10) * 20, 0.055, 'sawtooth'),
       climb: (s) => playSound(420 + s * 45, 0.075, 'triangle'),
       slide: (s) => playSound(520 - s * 32, 0.075, 'sawtooth'),
+      entry: () => {
+        playSound(440, 0.07, 'sine', 0);
+        playSound(660, 0.1, 'sine', 0.06);
+      },
       six: () => {
         playSound(523, 0.08, 'triangle', 0);
         playSound(659, 0.09, 'triangle', 0.07);
@@ -1330,11 +1408,12 @@
       }
     };
 
-    let gameType = 'ludo'; // 'ludo' | 'snl'
+    let gameType = 'ludo';
     let activePlayers = ['red', 'yellow'];
     let botPlayers = new Set();
     let pawns = {};
-    let snlPos = { red: 1, green: 1 };
+    // 0 means off-board in Start Dock (needs 1 to enter tile 1)
+    let snlPos = { red: 0, green: 0, yellow: 0, blue: 0 };
     let turnIdx = 0;
     let diceVal = null;
     let busy = false;
@@ -1448,14 +1527,13 @@
       applyDiceStyleClass();
     }
 
-    // 1..100 Serpentine coordinate helper on 1000x1000 SVG/percentage board
     function snlPoint(num) {
       const clamped = Math.max(1, Math.min(100, num));
       const idx = clamped - 1;
-      const rowFromBottom = Math.floor(idx / 10); // 0..9
-      const colInRow = idx % 10; // 0..9
+      const rowFromBottom = Math.floor(idx / 10);
+      const colInRow = idx % 10;
       const col = rowFromBottom % 2 === 0 ? colInRow : (9 - colInRow);
-      const row = 9 - rowFromBottom; // 0 (top) .. 9 (bottom)
+      const row = 9 - rowFromBottom;
       return {
         xPct: (col + 0.5) * 10,
         yPct: (row + 0.5) * 10,
@@ -1466,7 +1544,7 @@
 
     function buildSnlBoard() {
       snlGrid.innerHTML = '';
-      const palette = ['t-a', 't-b', 't-c', 't-d'];
+      const palette = ['t-1', 't-2', 't-3', 't-4'];
 
       for (let gridRow = 0; gridRow < 10; gridRow++) {
         for (let gridCol = 0; gridCol < 10; gridCol++) {
@@ -1475,7 +1553,12 @@
           const num = rowFromBottom * 10 + colInRow + 1;
 
           const cell = document.createElement('div');
-          cell.className = `snl-cell ${palette[(gridRow + gridCol) % palette.length]}${num === 100 ? ' goal-100' : ''}`;
+          let cls = `snl-cell ${palette[(gridRow + gridCol) % palette.length]}`;
+          if (num === 1) cls += ' start-1';
+          if (num === 100) cls += ' goal-100';
+          if (SNL_SAFE_TILES.has(num) && num !== 1 && num !== 100) cls += ' snl-safe';
+          cell.className = cls;
+
           const lbl = document.createElement('span');
           lbl.className = 'snl-num';
           lbl.textContent = num;
@@ -1486,69 +1569,95 @@
 
       let svgParts = `
         <defs>
-          <filter id="drop3d" x="-25%" y="-25%" width="150%" height="150%">
-            <feDropShadow dx="4" dy="7" stdDeviation="4" flood-color="#000000" flood-opacity="0.45" />
+          <filter id="realShadow3d" x="-25%" y="-25%" width="150%" height="150%">
+            <feDropShadow dx="5" dy="8" stdDeviation="4.5" flood-color="#000000" flood-opacity="0.48" />
           </filter>
         </defs>
       `;
 
-      // Render 3D Ladders
+      // Real 3D Wooden / Bamboo Ladders
       LADDERS_3D.forEach((lad, i) => {
         const a = snlPoint(lad.from);
         const b = snlPoint(lad.to);
         const dx = b.svgX - a.svgX;
         const dy = b.svgY - a.svgY;
         const len = Math.hypot(dx, dy) || 1;
-        const nx = (-dy / len) * 16;
-        const ny = (dx / len) * 16;
+        const nx = (-dy / len) * 17;
+        const ny = (dx / len) * 17;
 
-        svgParts += `<g filter="url(#drop3d)" id="lad-3d-${i}">`;
-        svgParts += `
-          <line x1="${a.svgX - nx}" y1="${a.svgY - ny}" x2="${b.svgX - nx}" y2="${b.svgY - ny}"
-                stroke="${lad.rail}" stroke-width="8" stroke-linecap="round" />
-          <line x1="${a.svgX + nx}" y1="${a.svgY + ny}" x2="${b.svgX + nx}" y2="${b.svgY + ny}"
-                stroke="${lad.rail}" stroke-width="8" stroke-linecap="round" />
-          <line x1="${a.svgX - nx}" y1="${a.svgY - ny}" x2="${b.svgX - nx}" y2="${b.svgY - ny}"
-                stroke="${lad.rung}" stroke-width="2.5" stroke-linecap="round" opacity="0.8" />
-        `;
+        svgParts += `<g filter="url(#realShadow3d)" class="real-ladder-group" id="lad-3d-${i}">`;
 
-        const rungCount = Math.max(3, Math.floor(len / 28));
+        // Rungs first so side rails sit cleanly over them like a real ladder
+        const rungCount = Math.max(3, Math.floor(len / 26));
         for (let r = 1; r < rungCount; r++) {
           const t = r / rungCount;
           const cx = a.svgX + dx * t;
           const cy = a.svgY + dy * t;
           svgParts += `
             <line x1="${cx - nx}" y1="${cy - ny}" x2="${cx + nx}" y2="${cy + ny}"
-                  stroke="#0f172a" stroke-width="7" stroke-linecap="round" opacity="0.35" />
+                  stroke="${lad.woodB}" stroke-width="8.5" stroke-linecap="round" />
             <line x1="${cx - nx}" y1="${cy - ny}" x2="${cx + nx}" y2="${cy + ny}"
-                  stroke="${lad.rung}" stroke-width="4.5" stroke-linecap="round" />
+                  stroke="${lad.woodA}" stroke-width="5.5" stroke-linecap="round" />
+            <line x1="${cx - nx}" y1="${cy - ny - 1.5}" x2="${cx + nx}" y2="${cy + ny - 1.5}"
+                  stroke="${lad.highlight}" stroke-width="1.8" stroke-linecap="round" opacity="0.85" />
           `;
         }
+
+        // Left & Right 3D Cylindrical Rails
+        [-1, 1].forEach(side => {
+          const ox = nx * side;
+          const oy = ny * side;
+          svgParts += `
+            <line x1="${a.svgX + ox}" y1="${a.svgY + oy}" x2="${b.svgX + ox}" y2="${b.svgY + oy}"
+                  stroke="${lad.woodB}" stroke-width="11" stroke-linecap="round" />
+            <line x1="${a.svgX + ox}" y1="${a.svgY + oy}" x2="${b.svgX + ox}" y2="${b.svgY + oy}"
+                  stroke="${lad.woodA}" stroke-width="7.5" stroke-linecap="round" />
+            <line x1="${a.svgX + ox - 1.5}" y1="${a.svgY + oy - 1.5}" x2="${b.svgX + ox - 1.5}" y2="${b.svgY + oy - 1.5}"
+                  stroke="${lad.highlight}" stroke-width="2.2" stroke-linecap="round" opacity="0.9" />
+          `;
+        });
+
         svgParts += `</g>`;
       });
 
-      // Render 3D Snakes with curved bodies, shading & heads
+      // Real 3D Curved Snakes with Scales, Glossy Ridge & Animated Head/Tongue
       SNAKES_3D.forEach((snk, i) => {
         const h = snlPoint(snk.head);
         const t = snlPoint(snk.tail);
-        const midX = (h.svgX + t.svgX) * 0.5 + (i % 2 === 0 ? 55 : -55);
-        const midY = (h.svgY + t.svgY) * 0.5;
-        const dPath = `M ${h.svgX} ${h.svgY} Q ${midX} ${midY} ${t.svgX} ${t.svgY}`;
+        const mx = (h.svgX + t.svgX) * 0.5 + snk.bend;
+        const my = (h.svgY + t.svgY) * 0.5;
+        const dPath = `M ${h.svgX} ${h.svgY} Q ${mx} ${my} ${t.svgX} ${t.svgY}`;
 
-        svgParts += `<g filter="url(#drop3d)" id="snk-3d-${i}">`;
-        svgParts += `<path d="${dPath}" fill="none" stroke="${snk.dark}" stroke-width="18" stroke-linecap="round" />`;
-        svgParts += `<path d="${dPath}" fill="none" stroke="${snk.body}" stroke-width="13" stroke-linecap="round" />`;
-        svgParts += `<path d="${dPath}" fill="none" stroke="${snk.belly}" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="10 8" opacity="0.7" />`;
+        // Angle of snake head facing away from curve tangent
+        const angleDeg = (Math.atan2(h.svgY - my, h.svgX - mx) * 180) / Math.PI - 90;
 
-        // 3D Snake Head
+        svgParts += `<g filter="url(#realShadow3d)" class="real-snake-group" id="snk-3d-${i}">`;
+        // Outer dark 3D cylinder contour
+        svgParts += `<path d="${dPath}" fill="none" stroke="${snk.skinB}" stroke-width="21" stroke-linecap="round" />`;
+        // Main snake body
+        svgParts += `<path d="${dPath}" fill="none" stroke="${snk.skinA}" stroke-width="15.5" stroke-linecap="round" />`;
+        // Dorsal scale pattern
+        svgParts += `<path d="${dPath}" fill="none" stroke="${snk.spot}" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="4 13" opacity="0.85" />`;
+        // Top glossy 3D highlight line
+        svgParts += `<path d="${dPath}" fill="none" stroke="${snk.belly}" stroke-width="2.4" stroke-linecap="round" opacity="0.72" />`;
+
+        // Realistic 3D Cobra/Python Head with eyes, nostrils & flickering tongue
         svgParts += `
-          <g transform="translate(${h.svgX}, ${h.svgY})">
-            <ellipse cx="0" cy="0" rx="15" ry="12" fill="${snk.body}" stroke="#ffffff" stroke-width="2.2" />
-            <circle cx="-5" cy="-4" r="3.4" fill="#ffffff" />
-            <circle cx="5" cy="-4" r="3.4" fill="#ffffff" />
-            <circle cx="-5" cy="-4" r="1.6" fill="#090d18" />
-            <circle cx="5" cy="-4" r="1.6" fill="#090d18" />
-            <path d="M 0 11 L 0 19 M 0 19 L -3 23 M 0 19 L 3 23" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" fill="none" />
+          <g transform="translate(${h.svgX}, ${h.svgY}) rotate(${angleDeg})">
+            <path d="M 0 18 C -15 16 -18 -6 -11 -16 C -5 -22 5 -22 11 -16 C 18 -6 15 16 0 18 Z"
+                  fill="${snk.skinA}" stroke="${snk.skinB}" stroke-width="2.5" />
+            <ellipse cx="0" cy="-2" rx="7" ry="10" fill="${snk.belly}" opacity="0.32" />
+            <!-- Eyes -->
+            <ellipse cx="-6.5" cy="4" rx="3.4" ry="4.2" fill="#fef08a" />
+            <ellipse cx="6.5" cy="4" rx="3.4" ry="4.2" fill="#fef08a" />
+            <ellipse cx="-6.5" cy="4.4" rx="1.4" ry="3.1" fill="#090d18" />
+            <ellipse cx="6.5" cy="4.4" rx="1.4" ry="3.1" fill="#090d18" />
+            <!-- Nostrils -->
+            <circle cx="-3" cy="13" r="1.1" fill="${snk.skinB}" />
+            <circle cx="3" cy="13" r="1.1" fill="${snk.skinB}" />
+            <!-- Animated Forked Tongue -->
+            <path class="snake-tongue" d="M 0 17 L 0 26 M 0 26 L -3.5 31 M 0 26 L 3.5 31"
+                  stroke="#fb7185" stroke-width="2.2" stroke-linecap="round" fill="none" />
           </g>
         `;
         svgParts += `</g>`;
@@ -1559,15 +1668,36 @@
 
     function renderSnlTokens() {
       snlTokensLayer.innerHTML = '';
+      const offsets = [
+        [-1.6, -1.2],
+        [1.6, -1.2],
+        [-1.6, 1.4],
+        [1.6, 1.4]
+      ];
+
+      // Update station dock badges ("Need 1" when coin is still at 0)
+      PLAYERS.forEach(p => {
+        const dock = document.getElementById(`dock-${p}`);
+        if (gameType === 'snl' && activePlayers.includes(p)) {
+          const pos = snlPos[p] || 0;
+          dock.textContent = pos === 0 ? 'Need 1' : `Tile ${pos}`;
+          dock.classList.add('show');
+        } else {
+          dock.classList.remove('show');
+        }
+      });
+
       activePlayers.forEach((player, idx) => {
-        const pt = snlPoint(snlPos[player] || 1);
-        const offsetX = idx === 0 ? -1.4 : 1.4;
-        const offsetY = idx === 0 ? -1.0 : 1.0;
+        const pos = snlPos[player] || 0;
+        if (pos <= 0) return; // Still in Start Dock until 1 is rolled
+
+        const pt = snlPoint(pos);
+        const [ox, oy] = offsets[idx % offsets.length];
 
         const el = document.createElement('div');
         el.className = 'snl-token';
-        el.style.left = `${pt.xPct + offsetX}%`;
-        el.style.top = `${pt.yPct + offsetY}%`;
+        el.style.left = `${pt.xPct + ox}%`;
+        el.style.top = `${pt.yPct + oy}%`;
         el.innerHTML = makeTokenMarkup(player, tokenStyle.value);
 
         if (snlAnimState.player === player && snlAnimState.cls) {
@@ -1603,6 +1733,14 @@
           botPlayers = new Set(['green']);
           playerLabels = { red: 'You', green: 'Bot', yellow: 'Player 3', blue: 'Player 4' };
           modeSub.textContent = 'Snake & Ladder • 1 v Bot';
+        } else if (m === 'snl_3p') {
+          activePlayers = ['red', 'green', 'yellow'];
+          playerLabels = { red: 'Player 1', green: 'Player 2', yellow: 'Player 3', blue: 'Player 4' };
+          modeSub.textContent = 'Snake & Ladder • 3 Players';
+        } else if (m === 'snl_4p') {
+          activePlayers = ['red', 'green', 'yellow', 'blue'];
+          playerLabels = { red: 'Player 1', green: 'Player 2', yellow: 'Player 3', blue: 'Player 4' };
+          modeSub.textContent = 'Snake & Ladder • 4 Players';
         } else {
           activePlayers = ['red', 'green'];
           playerLabels = { red: 'Player 1', green: 'Player 2', yellow: 'Player 3', blue: 'Player 4' };
@@ -1675,7 +1813,8 @@
         yellow: [-1, -1, -1, -1],
         blue: [-1, -1, -1, -1]
       };
-      snlPos = { red: 1, green: 1, yellow: 1, blue: 1 };
+      // Start at 0 (off-board dock); player must roll 1 to enter tile 1
+      snlPos = { red: 0, green: 0, yellow: 0, blue: 0 };
       turnIdx = 0;
       diceVal = null;
       busy = false;
@@ -1690,7 +1829,11 @@
       runClock();
 
       const p = currentPlayer();
-      setStatus(`<strong>${labelOf(p)}</strong> turn — tap the 3D cube to roll!`);
+      if (gameType === 'snl') {
+        setStatus(`<strong>${labelOf(p)}</strong> turn — roll <strong>1</strong> to enter the board!`);
+      } else {
+        setStatus(`<strong>${labelOf(p)}</strong> turn — tap the 3D cube to roll!`);
+      }
       renderAll();
       checkBotTurn();
     }
@@ -1915,8 +2058,9 @@
       const act = currentPlayer();
       playerList.innerHTML = PLAYERS.map(p => {
         const inPlay = activePlayers.includes(p);
+        const pos = snlPos[p] || 0;
         const progText = gameType === 'snl'
-          ? `Tile ${snlPos[p] || 1}/100`
+          ? (pos === 0 ? 'Dock (Need 1)' : `Tile ${pos}/100`)
           : `${pawns[p].filter(s => s === 56).length}/4`;
         const isNow = inPlay && p === act && !gameOver;
         const tTag = friendTeams[p] ? ` [${friendTeams[p]}]` : '';
@@ -1955,12 +2099,57 @@
       diceVal = null;
       turnIdx = (turnIdx + 1) % activePlayers.length;
       const p = currentPlayer();
-      setStatus(`<strong>${labelOf(p)}</strong> turn — tap the 3D cube to roll.`);
+      if (gameType === 'snl' && (snlPos[p] || 0) === 0) {
+        setStatus(`<strong>${labelOf(p)}</strong> turn — roll <strong>1</strong> to enter tile 1!`);
+      } else {
+        setStatus(`<strong>${labelOf(p)}</strong> turn — tap the 3D cube to roll.`);
+      }
       renderAll();
       checkBotTurn();
     }
 
     async function executeSnlMove(player, roll) {
+      const startTile = snlPos[player] || 0;
+
+      // Rule: Roll 1 is required to enter the board (tile 1)
+      if (startTile === 0) {
+        if (roll !== 1) {
+          setStatus(`<strong>${labelOf(player)}</strong> rolled <strong>${roll}</strong> — need <strong>1</strong> to enter!`);
+          await delay(850);
+          advanceTurn();
+          return;
+        }
+
+        const prevPlayer = currentPlayer();
+        const prevBadge = document.getElementById(`last-${prevPlayer}`).textContent;
+        historyStack.push({
+          gameType: 'snl',
+          snlPos: { ...snlPos },
+          turnIdx,
+          sixCount,
+          diceVal,
+          prevPlayer,
+          prevBadge
+        });
+        undoBtn.disabled = false;
+
+        busy = true;
+        snlPos[player] = 1;
+        snlAnimState = { player, cls: 'hopping' };
+        sfx.entry();
+        renderAll();
+        await delay(hopMs() + 60);
+        snlAnimState = { player: null, cls: '' };
+        renderAll();
+
+        busy = false;
+        diceVal = null;
+        setStatus(`🎯 <strong>${labelOf(player)}</strong> rolled <strong>1</strong> &amp; entered Tile 1! Bonus roll!`);
+        syncStations();
+        checkBotTurn();
+        return;
+      }
+
       const prevPlayer = currentPlayer();
       const prevBadge = document.getElementById(`last-${prevPlayer}`).textContent;
 
@@ -1978,7 +2167,6 @@
       busy = true;
       syncStations();
 
-      const startTile = snlPos[player];
       const ms = hopMs();
 
       // Bounce back if roll exceeds 100
@@ -2012,33 +2200,51 @@
       renderSnlTokens();
 
       let cur = snlPos[player];
+      let bonus = (roll === 6);
+      let eventMsg = '';
+
       const ladder = LADDERS_3D.find(l => l.from === cur);
       const snake = SNAKES_3D.find(sn => sn.head === cur);
 
       if (ladder) {
-        setStatus(`🪜 <strong>${labelOf(player)}</strong> climbed 3D ladder ${ladder.from} → ${ladder.to}!`);
+        eventMsg = `🪜 <strong>${labelOf(player)}</strong> climbed 3D ladder ${ladder.from} → ${ladder.to}!`;
+        setStatus(eventMsg);
         snlAnimState = { player, cls: 'climbing' };
         sfx.climb(1);
         renderSnlTokens();
-        await delay(220);
+        await delay(230);
         snlPos[player] = ladder.to;
         sfx.climb(3);
         renderSnlTokens();
         await delay(260);
         snlAnimState = { player: null, cls: '' };
         cur = ladder.to;
+        bonus = true;
       } else if (snake) {
-        setStatus(`🐍 <strong>${labelOf(player)}</strong> slid down 3D snake ${snake.head} → ${snake.tail}!`);
+        eventMsg = `🐍 <strong>${labelOf(player)}</strong> slid down 3D snake ${snake.head} → ${snake.tail}!`;
+        setStatus(eventMsg);
         snlAnimState = { player, cls: 'sliding' };
         sfx.slide(1);
         renderSnlTokens();
-        await delay(220);
+        await delay(230);
         snlPos[player] = snake.tail;
         sfx.slide(3);
         renderSnlTokens();
         await delay(260);
         snlAnimState = { player: null, cls: '' };
         cur = snake.tail;
+      }
+
+      // Check opponent knock-back on non-safe tiles
+      if (cur > 1 && cur < 100 && !SNL_SAFE_TILES.has(cur)) {
+        for (const other of activePlayers) {
+          if (other !== player && snlPos[other] === cur) {
+            snlPos[other] = 0; // Sent back to Start Dock (needs 1 again)
+            bonus = true;
+            sfx.retreat(5);
+            eventMsg = `⚔️ <strong>${labelOf(player)}</strong> knocked <strong>${labelOf(other)}</strong> back to Start Dock!`;
+          }
+        }
       }
 
       renderAll();
@@ -2050,7 +2256,7 @@
         sfx.win();
         setStatus(`🏆 <strong>${labelOf(player)}</strong> reached 100 and wins!`);
         winnerName.textContent = `${labelOf(player)} Wins!`;
-        winDesc.textContent = 'Reached tile 100 in AVR Snake & Ladder!';
+        winDesc.textContent = 'Reached tile 100 in AVR Real 3D Snake & Ladder!';
         winModal.classList.add('open');
         return;
       }
@@ -2058,8 +2264,12 @@
       busy = false;
       diceVal = null;
 
-      if (roll === 6) {
-        setStatus(`🎲 Rolled 6! Roll again for <strong>${labelOf(player)}</strong>!`);
+      if (bonus) {
+        setStatus(
+          eventMsg
+            ? `${eventMsg} Bonus roll!`
+            : `🎲 Rolled 6! Roll again for <strong>${labelOf(player)}</strong>!`
+        );
         syncStations();
         checkBotTurn();
       } else {
